@@ -1,0 +1,14 @@
+version: "3"
+services:
+  chr_vpn_bot:
+    build: .
+    ports:
+      - '81:8000'
+    container_name: chr_vpn_bot_django
+    environment:
+      - SECRET_KEY_OUTLINE_BOT=${SECRET_KEY_OUTLINE_BOT}
+      - PROD_CHRVPN_BOT=${PROD_CHRVPN_BOT}
+      - TELEGRAM_BOT_SECRET_CHRVPN=${TELEGRAM_BOT_SECRET_CHRVPN}
+    volumes:
+      - ./volume/media:/app/media
+      - ./volume/db:/app/db
